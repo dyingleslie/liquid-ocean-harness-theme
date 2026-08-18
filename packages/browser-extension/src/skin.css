@@ -730,3 +730,18 @@ body[data-ls-skin="liquid-ocean"][data-ls-client="inset"] [data-slot="conversati
 .ls-titlebar input {
   -webkit-app-region: no-drag;
 }
+
+/* ── 品牌行替换（仅显示层）：侧栏“新建会话”按钮上的品牌字标
+   显示为 DeepSeek Harness。定位依据是品牌字标的内联样式特征
+   （font-size: 24px），稳定且不依赖哈希类名；按钮仍可点击新建会话。 */
+body[data-ls-skin="liquid-ocean"] [data-slot="sidebar"] button span[style*="font-size: 24px"] {
+  display: none;
+}
+body[data-ls-skin="liquid-ocean"] [data-slot="sidebar"] button:has(> span[style*="font-size: 24px"])::after {
+  content: "DeepSeek Harness";
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--dsw-alias-label-primary);
+}
