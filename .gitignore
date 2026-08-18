@@ -1,0 +1,24 @@
+# 依赖与构建产物
+node_modules/
+.pnpm-store/
+*.log
+
+# 发布产物（dist 由 scripts 重新生成；SHA-256SUMS 由 CI 生成）
+dist/*
+!dist/.gitkeep
+
+# 密钥与本地配置（防御性：仓库绝不提交任何密钥）
+*.pem
+*.key
+*.p12
+.env
+.env.*
+credentials.yaml
+.secrets*
+
+# 编辑器 / 系统
+.DS_Store
+.idea/
+.vscode/
+*.swp
+Thumbs.db

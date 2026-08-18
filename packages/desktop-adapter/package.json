@@ -1,0 +1,8 @@
+{
+  "name": "@liquid-ocean/desktop-adapter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Liquid Ocean 桌面端适配说明与只读探测脚本；无公开插件 API 的客户端标记暂不支持。",
+  "type": "module",
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>Liquid Ocean</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif; margin: 0; width: 320px; color: #102a43; background: linear-gradient(160deg, #f8fafc, #eaf4fb); }
+    .wrap { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    h1 { margin: 0; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+    .badge { font-size: 10px; letter-spacing: 0.1em; color: #007aff; border: 1px solid rgba(0,122,255,.3); border-radius: 999px; padding: 2px 8px; }
+    p { margin: 0; font-size: 12px; line-height: 18px; color: #61758a; }
+    label { font-size: 12px; color: #102a43; display: flex; align-items: center; gap: 6px; }
+    input[type="text"] { box-sizing: border-box; width: 100%; padding: 7px 10px; border: 1px solid rgba(16,42,67,.16); border-radius: 10px; font-size: 12px; outline: none; }
+    input[type="text"]:focus { border-color: #007aff; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    button { border: none; border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .primary { background: #007aff; color: #fff; flex: 1; }
+    .ghost { background: rgba(255,255,255,.7); color: #61758a; border: 1px solid rgba(16,42,67,.14); }
+    .hint { font-size: 11px; color: #7a8fa3; }
+    .site { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,.65); border: 1px solid rgba(16,42,67,.08); font-size: 12px; }
+    .site button { padding: 4px 10px; font-size: 11px; }
+    #list { display: flex; flex-direction: column; gap: 6px; }
+    .empty { font-size: 11px; color: #7a8fa3; }
+    .switches { display: flex; gap: 14px; flex-wrap: wrap; }
+    .sw { display: flex; align-items: center; gap: 5px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Liquid Ocean <span class="badge">液态深海</span></h1>
+    <p>为 DeepSeek Harness Web UI 提供本地浅色液态玻璃主题。只做本地样式增强：零遥测、零数据收集、零远程请求。</p>
+    <div class="switches">
+      <label class="sw"><input type="checkbox" id="glassClear" /> 清透</label>
+      <label class="sw"><input type="checkbox" id="glassTinted" /> 染色</label>
+      <label class="sw"><input type="checkbox" id="motionOff" /> 关闭动态</label>
+      <label class="sw"><input type="checkbox" id="contrast" /> 高对比</label>
+    </div>
+    <div class="row">
+      <input type="text" id="origin" placeholder="例如 localhost:3080 或 dsh.example.com" />
+      <button class="primary" id="enable">启用本站</button>
+    </div>
+    <p class="hint">启用时浏览器会弹出授权确认；仅你确认的站点会应用主题。</p>
+    <div id="list"><span class="empty">尚未启用任何站点</span></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

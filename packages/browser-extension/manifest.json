@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Liquid Ocean — DeepSeek Harness 液态深海主题",
+  "short_name": "Liquid Ocean",
+  "version": "0.1.0",
+  "description": "为 DeepSeek Harness Web UI 提供本地、浅色、液态玻璃视觉主题。只做本地样式与界面增强：零遥测、零数据收集、零远程请求。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage", "scripting"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_title": "Liquid Ocean 主题",
+    "default_popup": "src/popup.html"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

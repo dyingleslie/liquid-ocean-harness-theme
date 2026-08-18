@@ -1,0 +1,13 @@
+{
+  "name": "@liquid-ocean/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Liquid Ocean 共享核心：设计令牌、皮肤 CSS、纯 UI 逻辑（单一数据源）。",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    "./src/tokens.js": "./src/tokens.js",
+    "./src/skin.css": "./src/skin.css",
+    "./src/logic.js": "./src/logic.js"
+  }
+}

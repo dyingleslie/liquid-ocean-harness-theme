@@ -1,0 +1,52 @@
+name: Release
+
+# 仅从受保护版本标签触发（受保护分支打 tag）；CI 任一检查失败则不会进入本工作流
+# （release 依赖 CI 通过），且本工作流不自动创建 GitHub Release —— 产物与
+# provenance 由人类在审查后自行发布。
+on:
+  push:
+    tags:
+      - "v*"
+
+# 默认只读；仅在需要创建 attestation 的 job 提升权限。
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Build & verify release artifacts
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Static checks
+        run: node scripts/check.mjs
+      - name: Unit tests
+        run: node scripts/test.mjs
+      - name: Package release artifacts
+        run: node scripts/package-release.mjs
+      - name: Verify SHA-256
+        run: node scripts/verify-release.mjs
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
+        with:
+          subject-path: dist/*
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: liquid-ocean-release-${{ github.ref_name }}
+          path: |
+            dist/*.tar.gz
+            dist/*.tgz
+            dist/*.zip
+            dist/SHA256SUMS
+            dist/*.spdx.json
+            dist/RELEASE_NOTES.md

@@ -1,0 +1,20 @@
+{
+  "name": "liquid-ocean-harness-theme",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Liquid Ocean / 液态深海 —— DeepSeek Harness 浅色液态玻璃主题。核心 + 适配器架构：harness 官方插件、Manifest V3 浏览器扩展、桌面端适配说明。",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:plugin": "node scripts/build-plugin.mjs",
+    "build:extension": "node scripts/gen-icons.mjs && node scripts/build-extension.mjs",
+    "build": "npm run build:plugin && npm run build:extension",
+    "test": "node scripts/test.mjs",
+    "check": "node scripts/check.mjs",
+    "verify:release": "node scripts/verify-release.mjs",
+    "release:package": "node scripts/package-release.mjs"
+  }
+}

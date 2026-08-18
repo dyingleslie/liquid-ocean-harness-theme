@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# 最小权限：默认仅读。不使用 pull_request_target；Fork PR 不访问任何密钥。
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Static checks (syntax / secrets / remote resources / extension perms)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Run check
+        run: node scripts/check.mjs
+
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Run tests
+        run: node scripts/test.mjs
+
+  build:
+    name: Build plugin + extension
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Build
+        run: npm run build
+      - name: Verify release artifacts
+        run: node scripts/package-release.mjs && node scripts/verify-release.mjs
+      - name: Upload extension artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: liquid-ocean-extension
+          path: dist/liquid-ocean-extension-*.zip
+
+  deps-audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: npm audit
+        run: npm audit --audit-level=high --omit=dev || (echo "依赖审计失败：请修复后重试"; exit 1)
+
+  license:
+    name: License check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Verify license metadata
+        run: |
+          node -e "const p=require('./package.json');if(p.license!=='Apache-2.0'){console.error('license 字段错误');process.exit(1)}"
+          test -f LICENSE && test -f THIRD_PARTY_NOTICES.md
+          echo "license OK"
